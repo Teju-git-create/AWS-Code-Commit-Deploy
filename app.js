@@ -8,8 +8,8 @@ const products = [
     id: '101',
     name: 'Developer Laptop Pro',
     category: 'Electronics-gadgets',
-    price: 30000,
-    rating: 4.5,
+    price: 40,
+    rating: 4,
     badge: 'New-Best Seller',
     desc: 'High-performance laptop optimized for development, DevOps, and cloud workloads.'
   },
