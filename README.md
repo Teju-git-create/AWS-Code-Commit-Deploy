@@ -75,31 +75,35 @@ echo "You can now run: node app.js"
 SCRIPT 2 — Updated -New Manual Install (Amazon Linux / ec2-user):
 
 ```
+
 #!/bin/bash
 set -e
 
 echo "Updating system..."
-sudo apt update -y
+sudo dnf update -y
 
 echo "Installing prerequisites..."
-sudo apt install -y curl ca-certificates gnupg
+sudo dnf install -y ca-certificates wget ruby
 
-echo "Installing Node.js 18 LTS..."
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt install -y nodejs
+echo "Checking curl..."
+curl --version
+
+echo "Installing Node.js 22 LTS..."
+curl -fsSL https://rpm.nodesource.com/setup_22.x | sudo bash -
+
+echo "Installing Node.js..."
+sudo dnf install -y nodejs
 
 echo "Verifying Node.js installation..."
 node -v
 npm -v
 
-echo "Installing Express..."
-sudo npm install express
-
-echo "Installing supporting tools (ruby, wget)..."
-sudo apt install -y ruby wget
+echo "Installing application dependencies..."
+npm install
 
 echo "Setup completed successfully!"
 echo "You can now run: node app.js"
+
 ```
 SCRIPT 3 — CodeDeploy Agent (Ubuntu EC2 User Data):
 
